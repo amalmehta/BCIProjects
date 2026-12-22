@@ -13,3 +13,7 @@ projects/speech/results/diag/**/*.npz
 # Private: the original brief and its inputs
 neuralink_product_dev.md
 inputs/
+
+# Build notes, kept local
+/CLAUDE.md
+/Shortcuts.md
