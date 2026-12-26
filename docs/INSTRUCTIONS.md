@@ -73,3 +73,17 @@ bash scripts/run_gpu.sh
 The script sets up its own environment, downloads the data and runs the same pipeline with the full-scale config, with the device auto-detected and AMP on CUDA. Then copy `projects/<name>/results/` back, regenerate the paper (above) and rebuild the site (section 2). None of the GPU scripts has been run yet.
 
 Disk needed for the full-scale data: Speech about 11.6 GB (all 45 sessions plus GPT-2); the others under 1 GB each.
+
+## Telepathy on a second monkey
+
+The same dataset has a second monkey, Loco: ten sessions over three weeks, 13.3 GB to download and 28 MB once binned. Predictions were registered before any decoder was trained on it. Run from `projects/telepathy/`:
+
+```bash
+PY=../../.venv/bin/python
+$PY -m telepathy.data --data-dir ../../data/telepathy_loco --sessions $($PY -m telepathy.second_monkey --names)
+for s in prep train eval; do $PY -m telepathy.experiments --config configs/loco.yaml --stage $s; done
+$PY -m telepathy.second_monkey --score      # results/loco/summary.json
+$PY -m telepathy.second_monkey_after        # why Loco is harder, looked at afterwards
+```
+
+Re-centring helped on all 5 held-out days, but the decoder reaches R² 0.19 there, against 0.64 on Indy. Within the calibration days it's 0.31 against 0.79. The prediction of at least 0.50 was refuted; the other three held.
